@@ -15,8 +15,8 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Kijiji Ad API](#kijiji-ad-api) | `/v2/kijiji/ad` | 1 | Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city. |
-| [Kijiji Search API](#kijiji-search-api) | `/v2/kijiji/search` | 1 | Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads. |
+| [Kijiji Ad API](#kijiji-ad-api) | `/v2/kijiji/ad` | 100 | Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city. |
+| [Kijiji Search API](#kijiji-search-api) | `/v2/kijiji/search` | 100 | Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city.
 
-`GET | POST https://api.piloterr.com/v2/kijiji/ad` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/kijiji/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -197,7 +197,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads.
 
-`GET | POST https://api.piloterr.com/v2/kijiji/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/kijiji/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -376,7 +376,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/kijiji/ad` **1**, `/v2/kijiji/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/kijiji/ad` **100**, `/v2/kijiji/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Kijiji API return?
 
