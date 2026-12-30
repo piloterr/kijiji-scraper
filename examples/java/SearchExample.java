@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273");
+        String query = "query=" + enc("bicycle");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/kijiji/search?" + query))

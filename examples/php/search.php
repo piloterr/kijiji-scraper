@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273',
+    'query' => 'bicycle',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/kijiji/search?' . $params);

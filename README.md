@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Kijiji Scraper API by Piloterr – scrape Kijiji data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kijiji-scraper"><img src="images/banner.png" alt="Kijiji Scraper API by Piloterr – scrape Kijiji data as JSON" width="100%"></a>
 </p>
 
 # Kijiji Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Kijiji Scraper API** lets you extract public data from Kijiji as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Kijiji Ad API** — Read one Kijiji ad from its id or URL.
-- **Kijiji Search API** — Search Kijiji with a results URL or a city and category.
+- **Kijiji Ad API** — Read one Kijiji ad from its URL or id: title, price, description, address, photos, condition, attributes and views.
+- **Kijiji Search API** — Search Kijiji Canada by keyword or results URL and get ads with price, location, photo and date, 40 per page.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Kijiji Ad API](#kijiji-ad-api) | `/v2/kijiji/ad` | 100 | Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city. |
-| [Kijiji Search API](#kijiji-search-api) | `/v2/kijiji/search` | 100 | Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads. |
+| [Kijiji Ad API](#kijiji-ad-api) | `/v2/kijiji/ad` | 100 | Read one Kijiji ad from its URL or id |
+| [Kijiji Search API](#kijiji-search-api) | `/v2/kijiji/search` | 100 | Search Kijiji Canada by keyword or results URL and get ads with price, location, photo and date, 40 per page. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Kijiji Ad API
 
-Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city.
+Read one Kijiji ad from its URL or id: title, price, description, address, photos, condition, attributes and views.
 
 `GET | POST https://api.piloterr.com/v2/kijiji/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -56,7 +56,7 @@ Read one Kijiji ad from its id or URL. You get the asking price, the title, and 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | ✅ | Full Kijiji listing URL or the numeric listing id. |
-| `language` | string | — | Locale sent to Kijiji as the siteLocale cookie. `en` sets en-CA and prints `$20`. `fr` sets fr-CA and prints `20 $` on the same ad. |
+| `language` | string | — | Page language: `en` (default) or `fr`. It sets the Kijiji locale to en-CA or fr-CA. |
 
 ### Python example
 
@@ -173,29 +173,29 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `views` | integer |  |
-| `images` | string[] |  |
-| `address` | string |  |
-| `currency` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `condition` | string |  |
-| `longitude` | number |  |
-| `posted_at` | string |  |
-| `seller_id` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Kijiji listing id. |
+| `url` | string | Listing URL. |
+| `price` | integer | Amount, or null when the ad shows no amount. |
+| `title` | string | Listing title. |
+| `views` | integer | View count of the ad. |
+| `images` | string[] | Photo URLs. |
+| `address` | string | Address line shown on the ad. |
+| `currency` | string | Currency code when there is an amount, such as CAD. |
+| `latitude` | number | Map latitude. |
+| `location` | string | Place name. |
+| `condition` | string | Condition label, when the ad has one. |
+| `longitude` | number | Map longitude. |
+| `posted_at` | string | Activation date and time, ISO 8601. |
+| `seller_id` | string | Kijiji poster id. |
+| `attributes[]` | object[] | Ad attributes as name and value pairs. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `description` | string | Ad text, with its line breaks. |
+| `price_display` | string | Price label printed on the page, or null when none is found. |
 
 ## Kijiji Search API
 
-Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads.
+Search Kijiji Canada by keyword or results URL and get ads with price, location, photo and date, 40 per page.
 
 `GET | POST https://api.piloterr.com/v2/kijiji/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -203,9 +203,9 @@ Search Kijiji with a results URL or a city and category. Language can be English
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or full Kijiji results URL. |
-| `page` | number | — | Results page, starting at 1. Page 2 of the City of Toronto bikes search returns a different set of listing ids. When page stays at 1, a page-N segment already present in the URL is kept. |
-| `language` | string | — | Locale sent to Kijiji as the siteLocale cookie. `en` sets en-CA. `fr` sets fr-CA. French cards print prices like `10,00 $`. |
+| `query` | string | ✅ | Keyword searched across Canada, or URL of a kijiji.ca results page. |
+| `page` | number | — | Results page, starting at 1. With 1, a page number already in the URL is kept. |
+| `language` | string | — | Language of the Kijiji page: `en` (default) or `fr`. |
 
 ### Python example
 
@@ -218,7 +218,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/kijiji/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273",
+        "query": "bicycle",
     },
     timeout=120,
 )
@@ -255,7 +255,7 @@ type KijijiSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273",
+  "query": "bicycle",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/kijiji/search?${params}`, {
@@ -276,7 +276,7 @@ POST https://api.piloterr.com/v2/kijiji/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273"}
+{"query": "bicycle"}
 ```
 </details>
 
@@ -288,25 +288,38 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "1733496971",
-      "url": "https://www.kijiji.ca/v-mountain-bike/city-of-toronto/ccm-bicycle-as-is/1733496971",
-      "image": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/1b/1bfdcc30-19d6-472c-a01d-23161e93f5cc?rule=kijijica-200-jpg",
-      "price": 35,
-      "title": "CCM bicycle as is",
-      "address": "Coneflower Cres, Toronto, M2R 2Y9",
+      "id": "1747989503",
+      "url": "https://www.kijiji.ca/v-bmx-bike/city-of-toronto/brand-new-united-bmx-bikes-sams-bmx-shop/1747989503",
+      "image": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/d3/d3d931a9-92d4-4f77-86bc-5063b73b4dd8?rule=kijijica-200-jpg",
+      "price": 540,
+      "title": "Brand New United Bmx Bikes @ Sam's Bmx Shop",
+      "address": "3354 Lake Shore Boulevard West, Etobicoke, ON",
       "currency": "CAD",
-      "location": "City of Toronto",
-      "posted_at": "2026-02-21T21:26:06.000Z",
-      "description": "This is a CCM bicycle with sturdy tires, perfect for urban commutes or leisurely rides. It's in used condition, ready for a new home.",
-      "price_display": "$35.00"
+      "location": "Toronto",
+      "posted_at": "2026-12-28T19:40:11.000Z",
+      "description": "SAM'S BMX SHOP.. WWW.SAMSBMX.COM BRAND NEW UNITED BMX BIKES @ Sam's Bmx Shop IN STOCK NOW United Motocross Bmx - Gloss Sand - $639.99 Uni…",
+      "price_display": "$540.00"
+    },
+    {
+      "id": "1747989354",
+      "url": "https://www.kijiji.ca/v-bike-frames-parts/city-of-toronto/new-shimano-grx-12-speed-1x-parts-groupset/1747989354",
+      "image": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/b4/b44314a8-c567-4466-be1c-81f208fd9cb0?rule=kijijica-200-jpg",
+      "price": null,
+      "title": "NEW SHIMANO GRX 12-SPEED 1X PARTS GROUPSET",
+      "address": "Etobicoke, ON M8X 1B7",
+      "currency": null,
+      "location": "Etobicoke",
+      "posted_at": "2026-12-28T19:36:48.000Z",
+      "description": "New In Box, Shimano GRX 12-speed 1X Parts Groupset for sale. * FC- RX820 crank, 40T, 175mm * BB-R860, Ultegra bottom bracket * RD-RX822 r…",
+      "price_display": "Please Contact"
     }
   ],
   "pagination": {
     "next": "https://www.kijiji.ca/b-bikes/city-of-toronto/page-2/c644l1700273",
     "page": 1,
     "per_page": 40,
-    "total_pages": 127,
-    "total_results": 5067
+    "total_pages": 114,
+    "total_results": 4556
   }
 }
 ```
@@ -315,7 +328,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads: id, url, title, description, price, price_display, currency, location, address, image, posted_at. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -327,7 +340,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].posted_at` | string |  |
 | `results[].description` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the following page, or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -361,7 +374,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Kijiji plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Kijiji plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -377,7 +390,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/kijiji/ad` **100**, `/v2/kijiji/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/kijiji/ad` **100**, `/v2/kijiji/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper) for plans.
 
 ### What data does the Kijiji API return?
 
@@ -413,31 +426,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kijiji-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kijiji-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kijiji-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Kijiji is a trademark of its respective owner. This repository is not affiliated with or endorsed by Kijiji. Examples are released under the MIT license.</sub>

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.kijiji.ca/b-bikes/city-of-toronto/c644l1700273",
+  "query": "bicycle",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/kijiji/search?${params}`, {
